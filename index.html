@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FAF6EE">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nutriapp">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<title>Nutriapp - Dia An Thong Minh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20260810">
+</head>
+<body>
+
+<!-- PAGE: TRANG CHỦ -->
+<div class="page active" id="pg-home">
+  <div class="topbar">
+    <div class="brand-lockup">
+      <img src="logo.png" class="brand-logo" alt="Nutriapp">
+      <div><div class="brand-name">Nutriapp</div><div class="brand-tagline">Dia an thong minh moi ngay</div></div>
+    </div>
+    <div class="title" id="home-title">Chào buổi sáng</div>
+    <div class="sub" id="home-sub">Hôm nay chưa có dữ liệu</div>
+  </div>
+
+  <div class="plate-wrap">
+    <svg viewBox="0 0 140 140" width="140" height="140" id="plate-ring"></svg>
+  </div>
+
+  <div id="home-cards"></div>
+
+  <div class="week-wrap">
+    <div class="eyebrow">Tuần này</div>
+    <div class="week-grid" id="week-grid"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- PAGE: BỮA ĂN -->
+<div class="page" id="pg-meal">
+  <div class="topbar">
+    <div class="title">Chấm bữa ăn</div>
+    <div class="sub">Mâm cơm hôm nay có gì?</div>
+  </div>
+
+  <div class="chip-row" id="meal-tabs"></div>
+  <div class="group-list" id="group-list"></div>
+
+  <div class="context-block" id="context-block">
+    <div class="ctx-row">
+      <div class="ctx-label">Ăn ở đâu?</div>
+      <div class="ctx-chips" id="ctx-where"></div>
+    </div>
+    <div class="ctx-row">
+      <div class="ctx-label">Ăn vì đói hay thèm?</div>
+      <div class="ctx-chips" id="ctx-why"></div>
+    </div>
+    <div class="ctx-row">
+      <div class="ctx-label">Sau ăn thấy no thế nào?</div>
+      <div class="ctx-chips" id="ctx-full"></div>
+    </div>
+  </div>
+
+  <div class="btn-wrap">
+    <button class="btn-primary food-bg" onclick="saveMeal()">Lưu bữa ăn</button>
+  </div>
+
+  <div class="feedback-box" id="meal-feedback" style="display:none"></div>
+
+  <div class="photo-box" id="photo-box">
+    <div class="photo-label">📷 Ảnh bữa ăn (tuỳ chọn)</div>
+    <div id="photo-preview-wrap"></div>
+    <input type="file" id="photo-input" accept="image/*" capture="environment" style="display:none" onchange="onPhotoSelected(event)">
+    <button class="btn-photo" id="btn-photo-add" onclick="document.getElementById('photo-input').click()">+ Thêm ảnh</button>
+  </div>
+
+  <div class="eyebrow" style="padding:22px 20px 8px">Lịch sử hôm nay</div>
+  <div class="meal-history" id="meal-history"></div>
+
+  <div class="btn-wrap" style="padding-top:4px">
+    <button class="btn-secondary" onclick="openRecap()">📄 Xuất recap cho chuyên gia dinh dưỡng</button>
+  </div>
+</div>
+
+<!-- PAGE: VẬN ĐỘNG -->
+<div class="page" id="pg-move">
+  <div class="topbar">
+    <div class="title">Ghi vận động</div>
+    <div class="sub" id="move-day-sub">Hôm nay</div>
+  </div>
+
+  <div class="btn-wrap" style="padding-top:0; padding-bottom:14px">
+    <button class="btn-secondary" onclick="openWorkoutRef()">📖 Xem lịch tập tham khảo (4 tuần)</button>
+  </div>
+
+  <div class="chip-row" id="move-tabs"></div>
+  <div id="move-body"></div>
+
+  <div class="btn-wrap">
+    <button class="btn-primary move-bg" onclick="saveMove()">Lưu buổi tập</button>
+  </div>
+
+  <div class="feedback-box" id="move-feedback" style="display:none"></div>
+
+  <div class="eyebrow" style="padding:22px 20px 8px">Lịch sử hôm nay</div>
+  <div class="meal-history" id="move-history"></div>
+</div>
+
+<!-- PAGE: TÌNH HUỐNG -->
+<div class="page" id="pg-scenario">
+  <div class="topbar">
+    <div class="title">Tình huống hôm nay</div>
+  </div>
+  <div id="scenario-body"></div>
+
+  <div class="eyebrow" style="padding:22px 20px 8px">Tiến độ học</div>
+  <div class="stats-row" id="scenario-stats"></div>
+</div>
+
+<!-- PAGE: THỐNG KÊ -->
+<div class="page" id="pg-dashboard">
+  <div class="topbar">
+    <div class="title">Thống kê</div>
+    <div class="sub">Tổng quan theo tuần / tháng</div>
+  </div>
+
+  <div class="chip-row" id="dash-period-tabs"></div>
+
+  <div class="stats-row" id="dash-stats" style="padding:0 20px 16px"></div>
+
+  <div class="dash-chart-wrap" id="dash-chart-wrap"></div>
+
+  <div class="dash-cal-wrap" id="dash-cal-wrap"></div>
+</div>
+
+<!-- TAB BAR -->
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="goto('home',this)"><span class="ti">🏡</span><span>Trang chủ</span></button>
+  <button class="tab-btn" onclick="goto('meal',this)"><span class="ti">🍽️</span><span>Bữa ăn</span></button>
+  <button class="tab-btn" onclick="goto('move',this)"><span class="ti">🏃‍♀️</span><span>Vận động</span></button>
+  <button class="tab-btn" onclick="goto('scenario',this)"><span class="ti">🎯</span><span>Tình huống</span></button>
+  <button class="tab-btn" onclick="goto('dashboard',this)"><span class="ti">📊</span><span>Thống kê</span></button>
+</div>
+
+<!-- RECAP MODAL -->
+<div class="modal-bg" id="modal-bg" onclick="closeRecap();closeWorkoutRef()"></div>
+<div class="modal modal-recap" id="modal-recap">
+  <button class="btn-close-modal" onclick="closeRecap()">✕</button>
+  <div class="modal-title">📄 Recap gửi chuyên gia dinh dưỡng</div>
+  <div class="modal-desc" id="recap-range"></div>
+  <textarea class="recap-text" id="recap-text" readonly></textarea>
+  <div class="modal-btns">
+    <button class="btn-secondary" onclick="copyRecap()">📋 Copy text</button>
+    <button class="btn-primary food-bg" onclick="downloadRecap()">⬇️ Tải file (kèm ảnh)</button>
+  </div>
+  <div class="recap-note">File tải về là .html — mở được trên bất kỳ trình duyệt nào, có kèm ảnh bữa ăn nếu bạn đã đính kèm. Nút Copy chỉ chép phần chữ, không có ảnh.</div>
+</div>
+
+<!-- WORKOUT REFERENCE MODAL (tài liệu tham khảo, không phải checklist) -->
+<div class="modal modal-recap" id="modal-workout-ref">
+  <button class="btn-close-modal" onclick="closeWorkoutRef()">✕</button>
+  <div class="modal-title">📖 Lịch tập tham khảo</div>
+  <div class="modal-desc">Khung mẫu 1 tháng — chỉ để tham khảo, không phải checklist bắt buộc. Ghi lại buổi tập thực tế của bạn ở màn hình chính.</div>
+
+  <table class="ref-table">
+    <thead><tr><th>Ngày</th><th>Hoạt động</th><th>Chi tiết</th></tr></thead>
+    <tbody>
+      <tr><td>Thứ 2</td><td>🏋️ Tạ (Toàn thân A)</td><td>Goblet Squat, Floor Press, Dumbbell Row — 3×8-12</td></tr>
+      <tr><td>Thứ 3</td><td>🏃 Chạy/Đi bộ nhẹ</td><td>20-30 phút, Zone 2 (vừa đi/chạy vừa nói chuyện được)</td></tr>
+      <tr><td>Thứ 4</td><td>🏋️ Tạ (Toàn thân B)</td><td>Lunge, Shoulder Press, Romanian Deadlift — 3×8-12</td></tr>
+      <tr><td>Thứ 5</td><td>🧘 Phục hồi chủ động</td><td>Đi bộ nhẹ 15-20 phút, giãn cơ</td></tr>
+      <tr><td>Thứ 6</td><td>🏋️ Tạ (Toàn thân A)</td><td>Lặp lại Thứ 2, chú ý giữ tư thế chuẩn</td></tr>
+      <tr><td>Thứ 7</td><td>🏃 Chạy/Đi bộ nhẹ</td><td>20-30 phút, Zone 2</td></tr>
+      <tr><td>CN</td><td>💤 Nghỉ hoàn toàn</td><td>Cho cơ bắp phục hồi</td></tr>
+    </tbody>
+  </table>
+
+  <div class="ref-progress">
+    <div class="ref-progress-item"><b>Tuần 1-2 (Thích nghi):</b> làm quen động tác, chọn mức tạ vừa phải — còn dư sức làm thêm 2-3 reps.</div>
+    <div class="ref-progress-item"><b>Tuần 3-4 (Tăng tải):</b> khi đã quen form, có thể tăng nhẹ 1-2kg hoặc tăng số reps mỗi bài.</div>
+  </div>
+  <div class="recap-note">Đây là gợi ý tham khảo — bạn không cần tập đúng y hệt. Cứ ghi lại những gì bạn thực sự làm được ở màn hình Vận động.</div>
+</div>
+
+<script src="scenarios.js?v=20260810"></script>
+<script src="app.js?v=20260810"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=20260810').catch(() => {}));
+}
+</script>
+</body>
+</html>

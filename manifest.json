@@ -1,0 +1,17 @@
+{
+  "name": "Nutriapp - ??a ?n Th?ng Minh",
+  "short_name": "Nutriapp",
+  "description": "?ng d?ng ghi b?a ?n, v?n ??ng v? t?nh hu?ng dinh d??ng m?i ng?y.",
+  "start_url": "./?v=20260810",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF6EE",
+  "theme_color": "#39BD3A",
+  "lang": "vi",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
